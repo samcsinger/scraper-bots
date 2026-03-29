@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Competitive SKU Match Runner</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f4f7fb;
+      }
+      .container {
+        max-width: 900px;
+        margin: 40px auto;
+        background: white;
+        padding: 28px;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      }
+      h1 {
+        margin-top: 0;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin-top: 18px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        margin-top: 8px;
+        padding: 10px;
+        border: 1px solid #c6d0dd;
+        border-radius: 8px;
+        box-sizing: border-box;
+      }
+      textarea {
+        min-height: 96px;
+      }
+      .hint {
+        color: #44566c;
+        font-size: 14px;
+        margin-top: 4px;
+      }
+      button {
+        margin-top: 24px;
+        border: 0;
+        background: #0b5fff;
+        color: white;
+        font-size: 16px;
+        padding: 12px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      code {
+        background: #f0f3f9;
+        padding: 2px 4px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Competitive SKU Match Runner</h1>
+      <p>
+        Upload SKU data and directions, then download an enriched workbook with match links,
+        public/logged-in prices, match type (<strong>Exact</strong> or <strong>Functional</strong>), and a run summary.
+      </p>
+
+      <form action="/process" method="post" enctype="multipart/form-data">
+        <label for="client_website">Client website</label>
+        <input id="client_website" name="client_website" type="text" placeholder="https://example-client.com" required />
+
+        <label for="competitors">Competitor websites (one per line, in order)</label>
+        <textarea
+          id="competitors"
+          name="competitors"
+          placeholder="https://www.supplyhouse.com&#10;https://www.fwwebb.com"
+          required
+        ></textarea>
+        <div class="hint">The first site is treated as primary; others are fallbacks.</div>
+
+        <label for="sku_file">SKU Excel file (.xlsx)</label>
+        <input id="sku_file" name="sku_file" type="file" accept=".xlsx,.xls" required />
+        <div class="hint">
+          Expected columns include <code>sku</code>, <code>buyline</code>, <code>product_description</code>, and optional
+          <code>manufacturer_part_number</code> / <code>mpn</code>.
+        </div>
+
+        <label for="special_directions">Special directions</label>
+        <textarea id="special_directions" name="special_directions" placeholder="Any client-specific logic, exclusions, or matching notes"></textarea>
+
+        <button type="submit">Run Match + Download Excel</button>
+      </form>
+    </div>
+  </body>
+</html>
