@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Competitor SKU Matcher</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 0; background: #f4f7fb; }
+      .container { max-width: 920px; margin: 36px auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+      h1 { margin-top: 0; }
+      label { display:block; font-weight: 600; margin-top: 16px; }
+      input, textarea { width:100%; margin-top:6px; padding:10px; border:1px solid #c6d0dd; border-radius:8px; box-sizing:border-box; }
+      textarea { min-height: 94px; }
+      .hint { color:#44566c; font-size:14px; margin-top:4px; }
+      button { margin-top:22px; border:0; background:#0b5fff; color:#fff; font-size:16px; padding:12px 18px; border-radius:8px; cursor:pointer; }
+      .note { margin-top: 16px; padding: 10px; border-radius: 8px; background: #f0f6ff; color: #1d3557; font-size: 14px; }
+      code { background:#f0f3f9; padding: 2px 4px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>AI Competitor SKU Matcher</h1>
+      <p>
+        Upload SKU data and get a downloadable Excel with matched links, public prices, match type
+        (<strong>Exact</strong>/<strong>Functional</strong>), and a run summary.
+      </p>
+
+      <form action="/process" method="post" enctype="multipart/form-data">
+        <label for="client_website">Client website to benchmark</label>
+        <input id="client_website" name="client_website" type="text" placeholder="https://client-example.com" required />
+
+        <label for="competitors">Competitor websites (in preference order, one per line)</label>
+        <textarea id="competitors" name="competitors" placeholder="https://www.supplyhouse.com&#10;https://www.fwwebb.com" required></textarea>
+
+        <label for="sku_file">SKU Excel file (.xlsx/.xls)</label>
+        <input id="sku_file" name="sku_file" type="file" accept=".xlsx,.xls" required />
+        <div class="hint">Include columns like <code>sku</code>, <code>buyline</code>, <code>product_description</code>, optional <code>manufacturer_part_number</code> or <code>mpn</code>.</div>
+
+        <label for="special_directions">Special directions</label>
+        <textarea id="special_directions" name="special_directions" placeholder="Client-specific instructions, fallback logic, exclusions, or login notes."></textarea>
+
+        <button type="submit">Process and Download Excel</button>
+      </form>
+
+      <div class="note">
+        Logged-in price may be blank unless a site exposes account pricing directly in accessible HTML and your deployment includes authenticated scraping support.
+      </div>
+    </div>
+  </body>
+</html>
